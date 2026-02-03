@@ -40,7 +40,7 @@ struct LL* LIST_INSERT_TAIL(struct LL *L, struct LL *x){
 
 struct LL *LIST_INSERT_AFTER(struct LL *L, struct LL *x, struct LL *y){
     struct LL *temp2;
-
+    if (y==NULL) return L;
     temp2=L;
     while(temp2!=NULL && (*temp2).key!=(*y).key){
         temp2=(*temp2).next;
@@ -56,6 +56,7 @@ struct LL *LIST_INSERT_AFTER(struct LL *L, struct LL *x, struct LL *y){
 
 struct LL *LIST_INSERT_BEFORE(struct LL *L, struct LL *x, struct LL *y){
     struct LL *temp1, *temp2;
+    if (y==NULL) return L;
     if (L==NULL) return NULL;
     else{
         temp1=L;
@@ -87,9 +88,8 @@ struct LL *LIST_DELETE(struct LL *L, struct LL *x){
         temp1=(*L).next;
         temp2=L;
         if ((*temp2).key==(*x).key){
-
-            struct LL *nhead=(*temp2).next;
-            (*temp2).next=NULL;
+            struct LL *nhead=temp2->next;
+            printf("%d\n", (*temp2).key);
             return nhead;
         }
         else{
@@ -98,32 +98,46 @@ struct LL *LIST_DELETE(struct LL *L, struct LL *x){
                 temp2=(*temp2).next;
             }
 
-            if(temp1==NULL) return L;
+            if(temp1==NULL){ 
+                printf("1\n");
+                return L;
+            }
             else{
+                printf("%d\n", (*temp1).key);
                 (*temp2).next=(*temp1).next;
-                printf("\n%d\n", (*temp1).key);
+                return L;
             }
         }
-
-    return L;
     }
-    else return NULL;
+    else{ 
+        printf("1\n");
+        return NULL;
+    }
 }
 
 
 struct LL *LIST_DELETE_FIRST(struct LL *L){
-    if (L==NULL) return NULL;
+    if (L==NULL){ 
+        printf("1\n");
+        return NULL;
+    }
     else{
         struct LL *nhead;
         nhead=(*L).next;
-        printf("\n%d\n", (*L).key);
+        printf("%d\n", (*L).key);
         (*L).next=NULL;
         return nhead;
     }
 }
 struct LL *LIST_DELETE_LAST(struct LL *L){
-    if (L==NULL) return NULL;
-    else if((*L).next==NULL) return NULL;
+    if (L==NULL){ 
+        printf("1\n");
+        return NULL;
+    }
+    else if((*L).next==NULL){ 
+        printf("%d\n", (*L).key);
+        return NULL;
+    }
     else {
         struct LL *temp1, *temp2;
         temp1=L;
@@ -132,9 +146,9 @@ struct LL *LIST_DELETE_LAST(struct LL *L){
             temp2=(*temp2).next;
             temp1=(*temp1).next;
         }
-        printf("\n%d\n", (*temp2).key);
         (*temp1).next=NULL;
 
+        printf("%d\n", (*temp2).key);
         return L;
     }
 
@@ -153,54 +167,66 @@ struct LL *LIST_SEARCH(struct LL *L, int k){
 int main() {
 
     struct LL *L=NULL;
+    struct LL *x=NULL;
+    struct LL *y=NULL;
+
+    int n, k;
 
     char acter;
-    while(1){
-        scanf("%c ",&acter);
+    scanf(" %c",&acter);
+    while(acter!='e'){
+        
         switch (acter) {
             case 'f': 
-                int n;
-                struct LL *x;
                 scanf("%d", &n);
                 x=CREATE_NODE(n);
-                LIST_INSERT_FRONT(L, x);
+                L=LIST_INSERT_FRONT(L, x);
+                scanf(" %c",&acter);
+                break;
             case 't':
-                int n;
-                struct LL *x;
+                
                 scanf("%d", &n);
                 x=CREATE_NODE(n);
-                LIST_INSERT_TAIL(L, x);
+                L=LIST_INSERT_TAIL(L, x);
+                scanf(" %c",&acter);
+                break;
             case 'a':
-                int n, k;
-                struct LL *x;
+                
                 scanf("%d %d", &n, &k);
                 x=CREATE_NODE(n);
-                struct LL *y=LIST_SEARCH(L, k);
-                LIST_INSERT_AFTER(L, x, y);
+                y=LIST_SEARCH(L, k);
+                L=LIST_INSERT_AFTER(L, x, y);
+                scanf(" %c",&acter);
+                break;
             case 'b':
-                int n, k;
-                struct LL *x;
                 scanf("%d %d", &n, &k);
                 x=CREATE_NODE(n);
-                struct LL *y=LIST_SEARCH(L, k);
-                LIST_INSERT_BEFORE(L, x, y);
+                y=LIST_SEARCH(L, k);
+                L=LIST_INSERT_BEFORE(L, x, y);
+                scanf(" %c",&acter);
+                break;
             case 'd':
-                int n;
-                struct LL *x;
                 scanf("%d", &n);
                 x=CREATE_NODE(n);
-                LIST_DELETE(L, x);
+                L=LIST_DELETE(L, x);
+                scanf(" %c",&acter);
+                break;
             case 'i':
-                LIST_DELETE_FIRST(L);
+                L=LIST_DELETE_FIRST(L);
+                scanf(" %c",&acter);
+                break;
             case 'l':
-                LIST_DELETE_LAST(L);
+                L=LIST_DELETE_LAST(L);
+                scanf(" %c",&acter);
+                break;
             case 's':
-                int n;
                 scanf("%d", &n);
-                struct LL *x;
                 x=LIST_SEARCH(L, n);
-                printf("\n%d\n", (*x).key);
-            case 'e':
+                if (x!=NULL){
+                    printf("2\n");
+                }
+                else printf("1\n");
+                scanf(" %c",&acter);
                 break;
         }
     }
